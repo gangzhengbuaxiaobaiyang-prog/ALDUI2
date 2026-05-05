@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg0:#0b0f1c;--bg1:#0f1628;--bg2:#141e32;--bg3:#1a2540;
+  --bd:#1e2e4a;--bd2:#243558;
+  --grn:#27e87a;--grn2:#18a050;--grn3:#0a2a14;
+  --yel:#f5c518;--yel2:#b89010;
+  --blu:#2a7de0;--blu2:#1a5ab0;--blu3:#0e1e38;
+  --cyn:#18c8d8;--cyn2:#0e8898;
+  --red:#d83838;--red2:#8a1818;
+  --tx:#c0d0e8;--tx2:#6888a8;--tx3:#3a5070;
+  --teal:#1ab8a0;
+}
+html,body{background:var(--bg0);font-family:'Segoe UI',Microsoft YaHei,sans-serif;color:var(--tx);width:100%;height:100%;overflow:hidden;font-size:12px}
+.root{display:flex;flex-direction:column;height:100vh;min-height:620px;max-height:900px}
+
+/* TOPBAR */
+.topbar{height:32px;background:#080c18;border-bottom:1px solid #121e30;display:flex;align-items:center;padding:0 10px;gap:0;flex-shrink:0}
+.top-tabs{display:flex;gap:0}
+.tt{padding:0 14px;height:32px;display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent}
+.tt:hover{background:#0f1828;color:var(--tx)}
+.tt.active{color:#fff;border-bottom-color:var(--blu)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:11px;color:var(--tx2)}
+.power-btn{width:22px;height:22px;border-radius:50%;border:1px solid #2a3a5a;background:#0f1828;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#4a6a8a}
+.user-bar{height:24px;background:#0d1322;border-bottom:1px solid #101828;display:flex;align-items:center;padding:0 10px;gap:6px;flex-shrink:0}
+.user-ico{width:16px;height:16px;border-radius:50%;background:#1a3060;display:flex;align-items:center;justify-content:center}
+.user-lbl{font-size:10px;color:var(--tx2)}
+.user-name{font-size:10px;color:var(--cyn);background:#0a1828;border:1px solid #1a2840;border-radius:3px;padding:1px 8px}
+
+/* MAIN LAYOUT */
+.main{flex:1;display:grid;grid-template-columns:230px 1fr 310px;gap:0;overflow:hidden;background:var(--bd)}
+
+/* LEFT PANEL */
+.left{background:var(--bg0);display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.logo-area{background:var(--bg1);padding:12px 14px 10px}
+.logo-text{font-size:26px;font-weight:700;color:var(--teal);letter-spacing:1px;line-height:1}
+.logo-sub{font-size:10px;color:var(--tx2);margin-top:2px}
+.logo-ver{font-size:9px;color:var(--tx3)}
+.recipe-area{background:var(--bg1);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.sect-lbl{font-size:11px;color:var(--tx2);margin-bottom:2px}
+.recipe-select{width:100%;background:var(--bg2);border:1px solid var(--bd2);border-radius:3px;padding:4px 8px;color:var(--tx2);font-size:11px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.btn-recipe{width:100%;background:var(--blu2);border:1px solid var(--blu);border-radius:4px;padding:6px;font-size:11px;font-weight:500;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background 0.15s}
+.btn-recipe:hover{background:var(--blu)}
+.time-row{display:flex;flex-direction:column;gap:4px}
+.time-item{display:flex;flex-direction:column;gap:1px}
+.time-lbl{font-size:10px;color:var(--tx2)}
+.time-val{font-size:12px;font-weight:500;color:var(--yel);background:var(--bg2);border:1px solid var(--bd);border-radius:3px;padding:3px 8px}
+.reactor-area{background:var(--bg1);padding:8px 12px;flex:1;overflow:auto}
+.sect-title{font-size:11px;color:var(--tx2);border:1px solid var(--bd2);border-radius:3px;padding:3px 8px;margin-bottom:6px;display:inline-block}
+.temp-row{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #0f1828}
+.temp-lbl{font-size:11px;color:var(--tx2);width:42px}
+.temp-bar-bg{flex:1;height:14px;background:var(--bg2);border-radius:2px;overflow:hidden;position:relative}
+.temp-bar{height:14px;border-radius:2px;background:var(--grn2);transition:width 0.5s}
+.temp-val{position:absolute;top:0;left:0;right:0;text-align:center;font-size:10px;font-weight:500;color:#fff;line-height:14px}
+.temp-unit{font-size:10px;color:var(--tx3);width:26px;text-align:right}
+
+/* CENTER PANEL */
+.center{background:var(--bg0);display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.chart-panel{background:var(--bg1);display:flex;flex-direction:column;padding:8px 10px;flex:1}
+.chart-title{font-size:11px;color:var(--tx2);text-align:center;margin-bottom:4px}
+.chart-y-lbl{font-size:9px;color:var(--tx3);margin-bottom:2px}
+.chart-wrap{position:relative;flex:1;min-height:50px}
+.chart-ctrl{display:flex;gap:3px;margin-top:4px;align-items:center}
+.cc-btn{background:var(--bg2);border:1px solid var(--bd2);border-radius:3px;padding:2px 6px;font-size:10px;color:var(--tx2);cursor:pointer}
+.cc-btn:hover{background:var(--bg3);color:var(--tx)}
+.trend-table{background:var(--bg1);flex-shrink:0}
+.tt-hdr{display:grid;grid-template-columns:100px 120px 1fr 160px;font-size:9px;color:var(--tx3);padding:3px 8px;background:#0d1525;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.tt-row{display:grid;grid-template-columns:100px 120px 1fr 160px;padding:2px 8px;border-bottom:1px solid #0d1828;cursor:pointer}
+.tt-row:hover{background:#0f1e30}
+.tt-row.hl{background:#0a1e30}
+.tc{font-size:9px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc.yel{color:var(--yel)}
+.tc.red{color:var(--red)}
+.tc.grn{color:var(--grn)}
+
+/* RIGHT PANEL */
+.right{background:var(--bg0);display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.op-panel{background:var(--bg1);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.op-title{font-size:11px;color:var(--tx2);text-align:center;margin-bottom:2px}
+.op-mode-row{display:flex;gap:6px}
+.op-btn{flex:1;padding:7px 0;border-radius:4px;border:1px solid;font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all 0.15s}
+.op-btn.auto{background:#0e2848;color:#a0c8f0;border-color:var(--blu2)}
+.op-btn.auto.active{background:var(--blu2);color:#fff;border-color:var(--blu)}
+.op-btn.manual{background:#1e1030;color:#a080d0;border-color:#4a2080}
+.op-btn.manual.active{background:#4a2080;color:#fff;border-color:#7a40c0}
+.start-stop-row{display:flex;gap:6px}
+.op-btn.start{background:var(--grn3);color:var(--grn);border-color:var(--grn2);flex:1;padding:8px}
+.op-btn.start:hover{background:#0d3820}
+.op-btn.stop{background:#1e0a0a;color:var(--red);border-color:var(--red2);flex:1;padding:8px}
+.op-btn.stop:hover{background:#2e1010}
+.recipe-status{text-align:center;font-size:11px;color:var(--red);font-weight:500;padding:2px;background:#1a0808;border:1px solid var(--red2);border-radius:3px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.info-box{background:var(--bg2);border:1px solid var(--bd);border-radius:3px;padding:4px 6px}
+.info-lbl{font-size:9px;color:var(--tx3)}
+.info-val{font-size:11px;font-weight:500;color:var(--yel)}
+
+.subprog-panel{background:var(--bg1);padding:8px 12px;flex:1;overflow:hidden;display:flex;flex-direction:column}
+.sp-title{font-size:11px;color:var(--tx);margin-bottom:6px;font-weight:500}
+.sp-table{width:100%;border-collapse:collapse}
+.sp-table th{font-size:9px;color:var(--tx3);text-align:center;padding:3px 4px;border-bottom:1px solid var(--bd);background:#0d1525}
+.sp-table td{font-size:10px;color:var(--tx2);text-align:center;padding:3px 4px;border-bottom:1px solid #0d1828}
+.sp-table tr:hover td{background:#0f1e30}
+.tog{width:24px;height:13px;border-radius:7px;display:inline-block;position:relative;cursor:pointer;vertical-align:middle}
+.tog.off{background:#1a2030}
+.tog.on{background:var(--grn2)}
+.tog::after{content:'';position:absolute;top:2px;width:9px;height:9px;border-radius:50%;background:#fff;transition:left 0.2s}
+.tog.on::after{left:13px}
+.tog.off::after{left:2px}
+.circ{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:middle}
+.circ.off{background:#1a2030;border:1px solid #2a3040}
+.circ.on{background:var(--grn)}
+
+.step-panel{background:var(--bg1);padding:6px 12px;flex-shrink:0}
+.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}
+.step-box{background:var(--bg2);border:1px solid var(--bd);border-radius:3px;padding:4px 6px;display:flex;flex-direction:column;gap:2px}
+.step-lbl{font-size:9px;color:var(--tx3)}
+.step-val{font-size:11px;font-weight:500;color:var(--yel)}
+.view-state{display:flex;align-items:center;gap:6px;margin-top:4px}
+.vs-lbl{font-size:10px;color:var(--tx2)}
+</style>
+</head>
+<body>
+<div class="root">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="top-tabs">
+    <div class="tt active">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg>
+      接頻
+    </div>
+    <div class="tt">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M2 10c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      用户
+    </div>
+    <div class="tt">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><polyline points="1,9 4,5 7,7 10,3" stroke="currentColor" stroke-width="1.2"/></svg>
+      复位
+    </div>
+  </div>
+  <div class="tb-right">
+    <div class="power-btn">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2v3M3 3a3 3 0 100 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </div>
+    <span id="clock">2026/1/16 17:34:07</span>
+  </div>
+</div>
+
+<!-- USER BAR -->
+<div class="user-bar">
+  <div class="user-ico">
+    <svg width="10" height="10" fill="none" viewBox="0 0 10 10"><circle cx="5" cy="3.5" r="2" stroke="#7ab0d0" stroke-width="1"/><path d="M1 9c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#7ab0d0" stroke-width="1"/></svg>
+  </div>
+  <span class="user-lbl">用户名:</span>
+  <div class="user-name" id="uname">admin</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ===== LEFT ===== -->
+<div class="left">
+  <div class="logo-area">
+    <div class="logo-text">BattFlex</div>
+    <div class="logo-sub">原子层沉积系统(ALD) <span class="logo-ver">V2.0.0</span></div>
+  </div>
+
+  <div class="recipe-area">
+    <div class="sect-lbl">配方</div>
+    <div class="recipe-select">
+      <span style="font-size:10px;color:#3a5a80">选择配方...</span>
+      <span style="color:#3a5a80;font-size:10px">▼</span>
+    </div>
+    <button class="btn-recipe">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><line x1="4" y1="5" x2="8" y2="5" stroke="currentColor" stroke-width="1"/><line x1="6" y1="3" x2="6" y2="7" stroke="currentColor" stroke-width="1"/></svg>
+      登录配方
+    </button>
+    <div class="time-row">
+      <div class="time-item">
+        <span class="time-lbl">预估运行时间</span>
+        <div class="time-val" id="estTime">###: ##: ##</div>
+      </div>
+      <div class="time-item">
+        <span class="time-lbl">当前运行时间</span>
+        <div class="time-val" id="runTime">###: ##: ##</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reactor-area">
+    <div class="sect-title">反应釜</div>
+    <div id="tempRows"></div>
+  </div>
+</div>
+
+<!-- ===== CENTER ===== -->
+<div class="center">
+  <!-- Pressure chart -->
+  <div class="chart-panel" style="flex:1.1">
+    <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px">
+      <span style="font-size:10px;color:var(--tx3)">[Torr]</span>
+      <span class="chart-title" style="flex:1">反应釜压力曲线</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chartP" role="img" aria-label="反应釜压力实时曲线">压力曲线</canvas>
+    </div>
+    <div class="chart-ctrl">
+      <button class="cc-btn">■</button>
+      <button class="cc-btn">◀</button>
+      <button class="cc-btn">«</button>
+      <button class="cc-btn">»</button>
+      <button class="cc-btn">🔍</button>
+      <button class="cc-btn">🔍</button>
+    </div>
+    <div class="trend-table" style="margin-top:4px">
+      <div class="tt-hdr">
+        <span>趋势翻期</span><span>衷量途接</span><span>值</span><span>目期/时间</span>
+      </div>
+      <div class="tt-row hl"><span class="tc" style="color:#27b8a0">趋势_1</span><span class="tc">060_MF...</span><span class="tc yel">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:779</span></div>
+      <div class="tt-row"><span class="tc" style="color:#e07820">趋势_2</span><span class="tc">060_MF...</span><span class="tc yel">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:779</span></div>
+      <div class="tt-row"><span class="tc" style="color:#3a8fe8">趋势_3</span><span class="tc">060_MF...</span><span class="tc yel">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:779</span></div>
+    </div>
+  </div>
+
+  <!-- Temperature chart -->
+  <div class="chart-panel" style="flex:1">
+    <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px">
+      <span style="font-size:10px;color:var(--tx3)">[℃]</span>
+      <span class="chart-title" style="flex:1">反应釜温度曲线</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chartT" role="img" aria-label="反应釜温度实时曲线">温度曲线</canvas>
+    </div>
+    <div class="chart-ctrl">
+      <button class="cc-btn">■</button>
+      <button class="cc-btn">◀</button>
+      <button class="cc-btn">«</button>
+      <button class="cc-btn">»</button>
+      <button class="cc-btn">🔍</button>
+      <button class="cc-btn">🔍</button>
+    </div>
+    <div class="trend-table" style="margin-top:4px">
+      <div class="tt-hdr">
+        <span>趋跨视期</span><span>命量送发</span><span>值</span><span>日期/时间</span>
+      </div>
+      <div class="tt-row hl"><span class="tc" style="color:#27b8a0">遥势_1</span><span class="tc">000_Te...</span><span class="tc yel">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:703</span></div>
+      <div class="tt-row"><span class="tc" style="color:#e07820">遥势_2</span><span class="tc">000_Te...</span><span class="tc red">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:703</span></div>
+      <div class="tt-row"><span class="tc" style="color:#3a8fe8">遥势_3</span><span class="tc">000_Te...</span><span class="tc red">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:703</span></div>
+      <div class="tt-row"><span class="tc" style="color:#c878e8">遥势_4</span><span class="tc">000_Te...</span><span class="tc yel">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:703</span></div>
+      <div class="tt-row"><span class="tc" style="color:#e8c040">遥势_5</span><span class="tc">000_Te...</span><span class="tc grn">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:703</span></div>
+      <div class="tt-row"><span class="tc" style="color:#40d0a0">遥势_6</span><span class="tc">000_Te...</span><span class="tc grn">########</span><span class="tc" style="font-size:8px">2026/1/16 17:33:17:703</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RIGHT ===== -->
+<div class="right">
+  <!-- 操作模式 -->
+  <div class="op-panel">
+    <div class="op-title">操作模式</div>
+    <div class="op-mode-row">
+      <button class="op-btn auto active" id="btnAuto" onclick="setMode('auto')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v2M6 9v2M1 6h2M9 6h2M2.9 2.9l1.4 1.4M7.7 7.7l1.4 1.4M2.9 9.1l1.4-1.4M7.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        自动
+      </button>
+      <button class="op-btn manual" id="btnManual" onclick="setMode('manual')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M5 3v5M7 5v3M3 6v2M9 4v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        手动
+      </button>
+    </div>
+    <div class="op-title" style="margin-top:4px">启动/暂停</div>
+    <div class="start-stop-row">
+      <button class="op-btn start" id="btnStart" onclick="doStart()">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="3,2 10,6 3,10" fill="currentColor"/></svg>
+        启动
+      </button>
+      <button class="op-btn stop" id="btnStop" onclick="doStop()">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="3" y="3" width="2.5" height="6" fill="currentColor"/><rect x="6.5" y="3" width="2.5" height="6" fill="currentColor"/></svg>
+        暂停
+      </button>
+    </div>
+    <div class="recipe-status" id="recipeStatus">配方未加载</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="info-lbl">当前配方名称</div><div class="info-val" id="recName">###</div></div>
+      <div class="info-box"><div class="info-lbl">当前配方编号</div><div class="info-val" id="recNo">###</div></div>
+      <div class="info-box"><div class="info-lbl">预设循环次数</div><div class="info-val" id="cycPreset">###</div></div>
+      <div class="info-box"><div class="info-lbl">已循环次数</div><div class="info-val" id="cycDone">###</div></div>
+    </div>
+  </div>
+
+  <!-- 配方当前子程序 -->
+  <div class="subprog-panel">
+    <div class="sp-title">配方当前子程序</div>
+    <table class="sp-table">
+      <thead>
+        <tr><th>编号</th><th>名称</th><th>启用</th><th>预设循环数</th><th>已循环次数</th><th>完成</th></tr>
+      </thead>
+      <tbody id="subprogTbody"></tbody>
+    </table>
+  </div>
+
+  <!-- 步骤信息 -->
+  <div class="step-panel">
+    <div class="step-grid">
+      <div class="step-box"><div class="step-lbl">子程序预设步数</div><div class="step-val" id="spSteps">###</div></div>
+      <div class="step-box"><div class="step-lbl">当前运行步</div><div class="step-val" id="spCurStep">###</div></div>
+      <div class="step-box"><div class="step-lbl">当前步设定时间</div><div class="step-val" id="spSetTime">###</div></div>
+      <div class="step-box"><div class="step-lbl">当前步剩余时间</div><div class="step-val" id="spRemTime">###</div></div>
+    </div>
+    <div class="view-state">
+      <input type="checkbox" id="viewCheck" checked style="accent-color:var(--blu)"/>
+      <label class="vs-lbl" for="viewCheck">查看状态</label>
+      <span style="font-size:10px;color:var(--tx2);margin-left:auto">完成进度</span>
+      <span style="font-size:11px;color:var(--yel);margin-left:6px" id="progPct">###</span>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ---- TEMP ROWS ----
+const tempNames=['温度1','温度2','温度3','温度4','温度5','温度6','压力'];
+const tempUnits=['℃','℃','℃','℃','℃','℃','Torr'];
+const tempVals=[250,245,248,252,249,251,2.4];
+const tempMax=[400,400,400,400,400,400,100];
+const tb=document.getElementById('tempRows');
+tempNames.forEach((n,i)=>{
+  const pct=Math.round(tempVals[i]/tempMax[i]*100);
+  tb.innerHTML+=`<div class="temp-row">
+    <span class="temp-lbl">${n}</span>
+    <div class="temp-bar-bg">
+      <div class="temp-bar" id="tb${i}" style="width:${pct}%"></div>
+      <span class="temp-val" id="tv${i}">${i===6?tempVals[i].toFixed(1):tempVals[i]}</span>
+    </div>
+    <span class="temp-unit">${tempUnits[i]}</span>
+  </div>`;
+});
+
+// ---- SUBPROG TABLE ----
+const sb=document.getElementById('subprogTbody');
+for(let i=1;i<=6;i++){
+  sb.innerHTML+=`<tr>
+    <td>${i}</td><td>子程序${i}</td>
+    <td><span class="tog off"></span></td>
+    <td class="info-val" style="font-size:10px;color:var(--yel)">0</td>
+    <td style="font-size:10px;color:var(--tx2)">0</td>
+    <td><span class="circ off"></span></td>
+  </tr>`;
+}
+
+// ---- PRESSURE DATA ----
+let pData=[];
+for(let i=0;i<60;i++){
+  let t=i/59;
+  if(t<0.4)pData.push(2+Math.random()*3);
+  else if(t<0.55)pData.push(2+t/0.55*85+Math.random()*3);
+  else pData.push(88+Math.random()*4);
+}
+let tData=[];
+for(let i=0;i<60;i++){tData.push(310+Math.random()*3);}
+
+const mkChart=(id,data,color,min,max,ymax)=>new Chart(document.getElementById(id),{
+  type:'line',
+  data:{
+    labels:data.map((_,i)=>i),
+    datasets:[{data:[...data],borderColor:color,borderWidth:1.5,pointRadius:0,fill:true,
+      backgroundColor:color.replace(')',',0.15)').replace('rgb','rgba'),tension:0.3}]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{display:true,ticks:{color:'#3a5070',font:{size:8},maxTicksLimit:6,callback:(v,i)=>{
+        const now=new Date();
+        now.setSeconds(now.getSeconds()-(60-i)*10);
+        return now.toTimeString().slice(0,8)+'\n2026/1/16';
+      }},grid:{color:'#0d1828'}},
+      y:{min,max:ymax,ticks:{color:'#3a5070',font:{size:8},maxTicksLimit:6},grid:{color:'#0d1828'},border:{display:false}}
+    },
+    animation:{duration:200}
+  }
+});
+
+const chartP=mkChart('chartP',pData,'rgb(24,200,216)',0,100,100);
+const chartT=mkChart('chartT',tData,'rgb(39,232,122)',0,400,400);
+
+// ---- CLOCK ----
+function tickClock(){
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    `${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()} ${n.toTimeString().slice(0,8)}`;
+}
+setInterval(tickClock,1000);tickClock();
+
+// ---- RUN TIME ----
+let runSec=0,running=false;
+function fmtTime(s){
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60;
+  return `${String(h).padStart(3,'0')}: ${String(m).padStart(2,'0')}: ${String(ss).padStart(2,'0')}`;
+}
+setInterval(()=>{
+  if(running){runSec++;document.getElementById('runTime').textContent=fmtTime(runSec);}
+  // update charts
+  pData.push(88+Math.random()*5);pData.shift();
+  tData.push(310+Math.random()*3);tData.shift();
+  chartP.data.datasets[0].data=[...pData];chartP.update('none');
+  chartT.data.datasets[0].data=[...tData];chartT.update('none');
+},500);
+
+// ---- MODE / CONTROL ----
+function setMode(m){
+  document.getElementById('btnAuto').classList.toggle('active',m==='auto');
+  document.getElementById('btnManual').classList.toggle('active',m==='manual');
+}
+function doStart(){
+  running=true;
+  document.getElementById('runBadge') && (document.getElementById('runBadge').textContent='● RUNNING');
+}
+function doStop(){running=false;}
+</script>
+</body>
+</html>
